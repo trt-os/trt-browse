@@ -1,0 +1,7 @@
+covers: `src/trt-browse.c`
+
+# trt-browse
+The file manager (an application, so no `trtos_` prefix). Toolbar `..` (parent), NEW, DEL, COPY, CUT, PASTE, `^`/`V` (scroll a page); under it the path, a status line and one button per entry: folders first, then files, sorted by name, `/` after folders, `*` after programs, `@` after links, sizes on the right. Click selects (the status line shows type, size, permissions); clicking the selected folder again, Enter or Right goes in; Up/Down move the selection, Left/Backspace go to the parent, Delete deletes. DEL asks first (a second DEL or Delete deletes; anything else cancels); folders are deleted with all their contents, links are removed, never followed. PASTE puts the copied or cut entry in the current folder, as `name-copy`, `name-copy2`, ... when the name is taken; a folder cannot go into itself; cut across mounts is copy then delete (rename gives `EXDEV`). Folders hold at most 256 entries (the rest are left out and the status line says so), nesting is cut off at 12 levels. It takes the WM's unit, or a smaller one when the toolbar would not fit the width, and shows as many rows as the height allows, using the toolkit's resize callback. No rename (the toolkit has no text input) and nothing is opened (only shell clients can ask the WM to launch).
+
+## Tests
+`test_browse.mjs` in `trtos-image` runs `/bin/trt-browse` on its `wm_host.mjs` test host with no browser. Checks browsing, selection, copy/paste, delete confirmation, a move across mounts, keys, resizing, scrolling and an error message.
